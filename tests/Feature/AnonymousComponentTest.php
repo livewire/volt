@@ -6,10 +6,7 @@ use Livewire\Volt\FragmentMap;
 use Livewire\Volt\Volt;
 
 beforeEach(function () {
-    Volt::mount([
-        __DIR__.'/resources/views/functional-pages',
-        __DIR__.'/resources/views/functional-api',
-    ]);
+    Volt::mount(__DIR__.'/resources/views/functional-api-pages');
 });
 
 it('may be tested', function () {
@@ -29,7 +26,7 @@ it('may have php blocks', function () {
 });
 
 it('may be lazy', function () {
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     Volt::test('named-lazy-fragment-component')
         ->assertSee('Hello From Named Lazy');

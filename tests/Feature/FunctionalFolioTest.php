@@ -10,13 +10,13 @@ use Tests\Fixtures\User;
 
 beforeEach(function () {
     Volt::mount([
-        __DIR__.'/resources/views/functional-pages',
+        __DIR__.'/resources/views/functional-api-pages',
         __DIR__.'/resources/views/functional-api',
     ]);
 });
 
 test('page definition after template and component', function () {
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     $response = $this->get('page-definition-after-component');
 
@@ -26,7 +26,7 @@ test('page definition after template and component', function () {
 
 test('route binding using lazy state', function () {
     Route::get('/route-binding/{user}/using-lazy-state', function (User $user) {
-        $contents = File::get(__DIR__.'/resources/views/functional-pages/route-binding/[.Tests.Fixtures.User]/using-lazy-state.blade.php');
+        $contents = File::get(__DIR__.'/resources/views/functional-api-pages/route-binding/[.Tests.Fixtures.User]/using-lazy-state.blade.php');
 
         return Blade::render($contents, [
             'user' => $user,
@@ -46,7 +46,7 @@ test('route binding using lazy state', function () {
 });
 
 test('route binding using state', function () {
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     User::create([
         'name' => 'Taylor Otwell',
@@ -61,7 +61,7 @@ test('route binding using state', function () {
 });
 
 test('route binding with trashed using state', function () {
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     $response = $this->get('route-binding/1/using-state-with-trashed');
 
@@ -85,7 +85,7 @@ test('route binding with trashed using state', function () {
 });
 
 test('route binding using mount', function () {
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     User::create([
         'name' => 'Taylor Otwell',
@@ -100,7 +100,7 @@ test('route binding using mount', function () {
 });
 
 test('authorization with folio middleware', function () {
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     $response = $this->get('authorization-with-folio-middleware');
 
@@ -108,7 +108,7 @@ test('authorization with folio middleware', function () {
 });
 
 test('authorization with folio php tags', function () {
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     $response = $this->get('authorization-with-folio-php-tags');
 
@@ -116,7 +116,7 @@ test('authorization with folio php tags', function () {
 });
 
 test('folio imports dont conflict with fragments imports', function () {
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     $response = $this->get('folio-imports-dont-conflict-with-fragments-imports');
 
@@ -125,7 +125,7 @@ test('folio imports dont conflict with fragments imports', function () {
 });
 
 test('imports may be used', function () {
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     $response = $this->get('page-with-fragment-using-imports-on-template');
 
@@ -135,7 +135,7 @@ test('imports may be used', function () {
 });
 
 test('authorization with mount', function () {
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     $response = $this->get('authorization-with-mount');
 
@@ -143,7 +143,7 @@ test('authorization with mount', function () {
 });
 
 test('`assertSeeVolt` testing method', function () {
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     $this->get('/page-with-fragment')
         ->assertOk()
@@ -152,7 +152,7 @@ test('`assertSeeVolt` testing method', function () {
 });
 
 test('`assertDontSeeVolt` testing method', function () {
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     $this->get('/page-with-fragment')
         ->assertSeeVolt('fragment-component')
@@ -163,7 +163,7 @@ test('`assertDontSeeVolt` testing method', function () {
 test('`assertDontSeeVolt` testing method can fail', function () {
     $this->expectException(ExpectationFailedException::class);
 
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     $this->get('/page-with-fragment')
         ->assertDontSeeVolt('fragment-component')
@@ -171,7 +171,7 @@ test('`assertDontSeeVolt` testing method can fail', function () {
 });
 
 test('page with view content', function () {
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     $response = $this->get('page-with-view-content');
 
@@ -180,7 +180,7 @@ test('page with view content', function () {
 });
 
 test('page with authorization on render', function () {
-    Folio::route(__DIR__.'/resources/views/functional-pages');
+    Folio::route(__DIR__.'/resources/views/functional-api-pages');
 
     $response = $this->get('authorization-on-render');
 
