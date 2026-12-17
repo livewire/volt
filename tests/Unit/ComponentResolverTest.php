@@ -5,7 +5,7 @@ use Livewire\Volt\ComponentResolver;
 use Livewire\Volt\FragmentAlias;
 
 it('resolves fragment paths within a mounted directory', function () {
-    $path = __DIR__.'/../Feature/resources/views/functional-api-pages/page-with-fragment.blade.php';
+    $path = __DIR__.'/../Feature/resources/views/functional-pages/page-with-fragment.blade.php';
     $alias = FragmentAlias::encode('fragment', $path);
 
     $factory = Mockery::mock(ComponentFactory::class);
@@ -19,7 +19,7 @@ it('resolves fragment paths within a mounted directory', function () {
 });
 
 it('resolves fragment paths within a configured view directory', function () {
-    $path = __DIR__.'/../Feature/resources/views/functional-api-pages/page-with-fragment.blade.php';
+    $path = __DIR__.'/../Feature/resources/views/functional-pages/page-with-fragment.blade.php';
     $alias = FragmentAlias::encode('fragment', $path);
 
     config()->set('view.paths', [dirname($path)]);
@@ -61,6 +61,6 @@ it('does not resolve fragment paths outside the trusted directories', function (
     ]);
 
     expect((new ComponentResolver($factory))->resolve($alias, [
-        __DIR__.'/../Feature/resources/views/functional-api-pages',
+        __DIR__.'/../Feature/resources/views/functional-pages',
     ]))->toBeNull();
 });
