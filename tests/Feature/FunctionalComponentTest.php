@@ -25,7 +25,7 @@ beforeEach(function () {
 
     View::addNamespace('layouts', __DIR__.'/resources/views/components/layouts');
 
-    Volt::mount([__DIR__.'/resources/views/functional-api-pages', __DIR__.'/resources/views/functional-api'], [GlobalTrait::class]);
+    Volt::mount([__DIR__.'/resources/views/functional-pages', __DIR__.'/resources/views/functional-api'], [GlobalTrait::class]);
 });
 
 /**
@@ -646,7 +646,7 @@ it('reuses components within the same request', function () {
     $resolver->shouldHaveReceived('resolve')
         ->once()
         ->with('basic-component', [
-            __DIR__.DIRECTORY_SEPARATOR.'resources'.DIRECTORY_SEPARATOR.'views'.DIRECTORY_SEPARATOR.'functional-api-pages',
+            __DIR__.DIRECTORY_SEPARATOR.'resources'.DIRECTORY_SEPARATOR.'views'.DIRECTORY_SEPARATOR.'functional-pages',
             __DIR__.DIRECTORY_SEPARATOR.'resources'.DIRECTORY_SEPARATOR.'views'.DIRECTORY_SEPARATOR.'functional-api',
         ]);
 });
@@ -657,22 +657,22 @@ it('reuses fragments within the same request', function () {
 
     File::partialMock();
 
-    view()->file(__DIR__.'/resources/views/functional-api-pages/page-with-multiple-fragments.blade.php')->render();
+    view()->file(__DIR__.'/resources/views/functional-pages/page-with-multiple-fragments.blade.php')->render();
 
     Volt::test('first-fragment-component', ['name' => 'Taylor'])
         ->assertSee('First - Hello Taylor');
 
-    view()->file(__DIR__.'/resources/views/functional-api-pages/page-with-multiple-fragments.blade.php')->render();
+    view()->file(__DIR__.'/resources/views/functional-pages/page-with-multiple-fragments.blade.php')->render();
 
     Volt::test('first-fragment-component', ['name' => 'Nuno'])
         ->assertSee('First - Hello Nuno');
 
-    view()->file(__DIR__.'/resources/views/functional-api-pages/page-with-multiple-fragments.blade.php')->render();
+    view()->file(__DIR__.'/resources/views/functional-pages/page-with-multiple-fragments.blade.php')->render();
 
     Volt::test('first-fragment-component', ['name' => 'Nuno'])
         ->assertSee('First - Hello Nuno');
 
-    view()->file(__DIR__.'/resources/views/functional-api-pages/page-with-multiple-fragments.blade.php')->render();
+    view()->file(__DIR__.'/resources/views/functional-pages/page-with-multiple-fragments.blade.php')->render();
 
     Volt::test('first-fragment-component', ['name' => 'Nuno'])
         ->assertSee('First - Hello Nuno');
@@ -704,11 +704,11 @@ it('reuses cached fragment components in subsequent requests', function () {
 
     resetResolvedComponentNames();
 
-    view()->file(__DIR__.'/resources/views/functional-api-pages/page-with-multiple-fragments.blade.php')->render();
+    view()->file(__DIR__.'/resources/views/functional-pages/page-with-multiple-fragments.blade.php')->render();
 
     resetResolvedComponentNames();
 
-    view()->file(__DIR__.'/resources/views/functional-api-pages/page-with-multiple-fragments.blade.php')->render();
+    view()->file(__DIR__.'/resources/views/functional-pages/page-with-multiple-fragments.blade.php')->render();
 
     Volt::test('first-fragment-component', ['name' => 'Taylor'])
         ->assertSee('First - Hello Taylor');
@@ -840,7 +840,7 @@ it('does not reuse component template if original view changed', function () {
                 ]);
         });
 
-    touch(__DIR__.'/resources/views/functional-api-pages/page-with-multiple-fragments.blade.php');
+    touch(__DIR__.'/resources/views/functional-pages/page-with-multiple-fragments.blade.php');
 
     Volt::test('first-fragment-component', ['name' => 'Taylor'])
         ->assertSee('First - Hello Taylor');
