@@ -6,10 +6,7 @@ use Livewire\Volt\FragmentMap;
 use Livewire\Volt\Volt;
 
 beforeEach(function () {
-    Volt::mount([
-        __DIR__.'/resources/views/functional-api-pages',
-        __DIR__.'/resources/views/functional-api',
-    ]);
+    Volt::mount(__DIR__.'/resources/views/functional-api-pages');
 });
 
 it('may be tested', function () {

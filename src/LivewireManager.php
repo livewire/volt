@@ -34,7 +34,7 @@ class LivewireManager extends BaseLivewireManager
         try {
             return parent::update($snapshot, $diff, $calls);
         } catch (MethodNotFoundException $e) {
-            $componentInstance = $this->current();
+            $componentInstance = $this->voltComponentFor($snapshot);
 
             if ($componentInstance instanceof Component) {
                 $method = collect($calls)->first(fn (array $call) => str_contains($e->getMessage(), sprintf(
@@ -46,7 +46,7 @@ class LivewireManager extends BaseLivewireManager
 
             throw $e;
         } catch (MissingRulesException $e) {
-            $componentInstance = $this->current();
+            $componentInstance = $this->voltComponentFor($snapshot);
 
             if ($componentInstance instanceof Component) {
                 Reflection::setExceptionMessage(
@@ -57,5 +57,22 @@ class LivewireManager extends BaseLivewireManager
 
             throw $e;
         }
+    }
+
+    /**
+     * Get the Volt component that is handling the given snapshot, if any.
+     *
+     * Livewire 4 pops the component off its stack before the exception reaches
+     * us, so when the stack is empty we rebuild the component from the snapshot.
+     */
+    protected function voltComponentFor(array $snapshot): ?Component
+    {
+        $component = $this->current();
+
+        if (! $component instanceof Component && is_string($name = $snapshot['memo']['name'] ?? null)) {
+            $component = $this->new($name);
+        }
+
+        return $component instanceof Component ? $component : null;
     }
 }
