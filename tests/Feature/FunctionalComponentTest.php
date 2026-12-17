@@ -42,6 +42,10 @@ function resetResolvedComponentNames(): void
 
     // Livewire 4.x alias registry...
     (fn () => $this->resolvedComponentCache = [])->call(app('livewire.factory'));
+
+    // Livewire 4.x also remembers the classes returned by missing component
+    // resolvers (such as Volt's) in its finder, so those must be cleared too...
+    (fn () => $this->classComponents = [])->call(app('livewire.finder'));
 }
 
 it('can be rendered', function () {
